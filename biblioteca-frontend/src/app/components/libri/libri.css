@@ -1,0 +1,61 @@
+.card {
+  transition: all .3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, .2) !important;
+}
+
+.card-img-top {
+  height: 260px;
+  object-fit: cover;
+}
+
+.btn-dark:hover {
+  background-color: #ffb703;
+  color: black;
+}
+
+.badge {
+  font-size: .9rem;
+}
+
+.hero {
+  height: 65vh;
+
+  background-image: url("https://img.magnific.com/vettori-gratuito/interno-della-biblioteca-stanza-vuota-per-la-lettura-con-i-libri-sugli-scaffali-di-legno_33099-1722.jpg");
+
+  background-size: cover;
+  background-position: center;
+
+  position: relative;
+}
+
+.hero-overlay {
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, .55);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+
+  font-size: 5rem;
+}
+
+.hero p {
+
+  max-width: 600px;
+  margin: auto;
+}
+
+
+
+

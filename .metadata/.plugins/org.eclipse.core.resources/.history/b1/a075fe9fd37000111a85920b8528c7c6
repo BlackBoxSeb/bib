@@ -1,0 +1,13 @@
+package com.esame.vkusno;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class VkusnoApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(VkusnoApplication.class, args);
+	}
+
+}

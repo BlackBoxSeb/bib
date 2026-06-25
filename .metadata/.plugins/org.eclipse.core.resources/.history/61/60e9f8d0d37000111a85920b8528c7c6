@@ -1,0 +1,64 @@
+package com.esame.vkusno.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.esame.vkusno.dto.CategoriaDTO;
+import com.esame.vkusno.model.Prodotto;
+import com.esame.vkusno.service.ProdottoService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/prodotti")
+@CrossOrigin(origins = "http://localhost:4200")
+public class ProdottoController {
+	
+	private final ProdottoService service;
+	
+	public ProdottoController(ProdottoService service) {
+		this.service = service;
+	}
+	
+	@GetMapping
+    public List<Prodotto> findAll() {
+        return service.findAll();
+    }
+
+    @GetMapping("/categoria/{categoria}")
+    public List<Prodotto> findByCategoria(@PathVariable String categoria) {
+        return service.findByCategoria(categoria);
+    }
+
+    @GetMapping("/categorie")
+    public List<CategoriaDTO> findCategorie() {
+        return service.findCategorie();
+    }
+
+    @GetMapping("/prezzo-medio")
+    public Double prezzoMedio() {
+        return service.prezzoMedio();
+    }
+
+    @GetMapping("/piu-caro")
+    public Prodotto prodottoPiuCaro() {
+        return service.prodottoPiuCaro();
+    }
+
+    @GetMapping("/meno-caro")
+    public Prodotto prodottoMenoCaro() {
+        return service.prodottoMenoCaro();
+    }
+
+    @PostMapping
+    public Prodotto save(@Valid @RequestBody Prodotto prodotto) {
+        return service.save(prodotto);
+    }
+}

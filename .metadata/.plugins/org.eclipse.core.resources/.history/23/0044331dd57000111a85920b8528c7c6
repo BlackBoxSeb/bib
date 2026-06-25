@@ -1,0 +1,101 @@
+package com.esame.biblioteca.service;
+
+import java.util.Comparator;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.esame.biblioteca.model.Libro;
+import com.esame.biblioteca.repository.LibroRepository;
+import com.esame.vkusno.dto.CategoriaDTO;
+
+@Service
+public class ProdottoService {
+	
+	private final LibroRepository repo;
+	
+	public ProdottoService(LibroRepository repo) {
+		this.repo = repo;
+	}
+	
+	public List<Libro> findAll() {
+
+	    List<Libro> prodotti = repo.findAll();
+
+	    if (prodotti.isEmpty()) {
+	        throw new RuntimeException("Nessun prodotto presente nel database.");
+	    }
+
+	    return prodotti;
+	}
+	
+	public Libro save(Libro libro) {
+
+	    if (libro == null) {
+	        throw new RuntimeException("Il prodotto non può essere nullo.");
+	    }
+
+	    if (repo.existsByNomeIgnoreCase(libro.getNome())) {
+	        throw new RuntimeException("Esiste già un prodotto con questo nome.");
+	    }
+
+	    if (libro.getPrezzo() == null || libro.getPrezzo() <= 0) {
+	        throw new RuntimeException("Il prezzo deve essere maggiore di zero.");
+	    }
+
+	    return repo.save(libro);
+	}
+	 
+	public List<Libro> findByCategoria(String categoria) {
+
+	    if (categoria == null || categoria.isBlank()) {
+	        throw new RuntimeException("La categoria è obbligatoria.");
+	    }
+
+	    List<Libro> prodotti = repo.findByCategoria(categoria);
+
+	    if (prodotti.isEmpty()) {
+	        throw new RuntimeException("Nessun prodotto trovato per questa categoria.");
+	    }
+
+	    return prodotti;
+	} 
+	
+	public List<CategoriaDTO> findCategorie() {
+
+	    List<String> categorie = repo.findCategorie();
+
+	    if (categorie.isEmpty()) {
+	        throw new RuntimeException("Nessuna categoria trovata.");
+	    }
+
+	    return categorie.stream()
+	            .map(CategoriaDTO::new)
+	            .toList();
+	}
+	
+	 
+	 public Double prezzoMedio() {
+	        return repo.findAll()
+	                .stream()
+	                .mapToDouble(Libro::getPrezzo)
+	                .average()
+	                .orElse(0.0);
+	    }
+
+	    public Libro prodottoMenoCaro() {
+	        return repo.findAll()
+	                .stream()
+	                .min(Comparator.comparing(Libro::getPrezzo))
+	                .orElse(null);
+	    }
+
+	    public Libro prodottoPiuCaro() {
+	        return repo.findAll()
+	                .stream()
+	                .max(Comparator.comparing(Libro::getPrezzo))
+	                .orElse(null);
+	    }
+
+
+}

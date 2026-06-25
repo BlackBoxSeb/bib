@@ -1,0 +1,101 @@
+package com.esame.vkusno.service;
+
+import java.util.Comparator;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.esame.vkusno.dto.CategoriaDTO;
+import com.esame.vkusno.model.Prodotto;
+import com.esame.vkusno.repository.ProdottoRepository;
+
+@Service
+public class ProdottoService {
+	
+	private final ProdottoRepository repo;
+	
+	public ProdottoService(ProdottoRepository repo) {
+		this.repo = repo;
+	}
+	
+	public List<Prodotto> findAll() {
+
+	    List<Prodotto> prodotti = repo.findAll();
+
+	    if (prodotti.isEmpty()) {
+	        throw new RuntimeException("Nessun prodotto presente nel database.");
+	    }
+
+	    return prodotti;
+	}
+	
+	public Prodotto save(Prodotto prodotto) {
+
+	    if (prodotto == null) {
+	        throw new RuntimeException("Il prodotto non può essere nullo.");
+	    }
+
+	    if (repo.existsByNomeIgnoreCase(prodotto.getNome())) {
+	        throw new RuntimeException("Esiste già un prodotto con questo nome.");
+	    }
+
+	    if (prodotto.getPrezzo() == null || prodotto.getPrezzo() <= 0) {
+	        throw new RuntimeException("Il prezzo deve essere maggiore di zero.");
+	    }
+
+	    return repo.save(prodotto);
+	}
+	 
+	public List<Prodotto> findByCategoria(String categoria) {
+
+	    if (categoria == null || categoria.isBlank()) {
+	        throw new RuntimeException("La categoria è obbligatoria.");
+	    }
+
+	    List<Prodotto> prodotti = repo.findByCategoria(categoria);
+
+	    if (prodotti.isEmpty()) {
+	        throw new RuntimeException("Nessun prodotto trovato per questa categoria.");
+	    }
+
+	    return prodotti;
+	} 
+	
+	public List<CategoriaDTO> findCategorie() {
+
+	    List<String> categorie = repo.findCategorie();
+
+	    if (categorie.isEmpty()) {
+	        throw new RuntimeException("Nessuna categoria trovata.");
+	    }
+
+	    return categorie.stream()
+	            .map(CategoriaDTO::new)
+	            .toList();
+	}
+	
+	 
+	 public Double prezzoMedio() {
+	        return repo.findAll()
+	                .stream()
+	                .mapToDouble(Prodotto::getPrezzo)
+	                .average()
+	                .orElse(0.0);
+	    }
+
+	    public Prodotto prodottoMenoCaro() {
+	        return repo.findAll()
+	                .stream()
+	                .min(Comparator.comparing(Prodotto::getPrezzo))
+	                .orElse(null);
+	    }
+
+	    public Prodotto prodottoPiuCaro() {
+	        return repo.findAll()
+	                .stream()
+	                .max(Comparator.comparing(Prodotto::getPrezzo))
+	                .orElse(null);
+	    }
+
+
+}

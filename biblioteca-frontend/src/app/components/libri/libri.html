@@ -1,0 +1,233 @@
+<!-- ===================================================== -->
+<!-- NAVBAR -->
+<!-- Qui cambi nome/logo del sito e voci del menu -->
+<!-- Esempio concessionario: 🚗 AutoElite invece di 🍔 Vkusno -->
+<!-- ===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold fs-2" href="#">
+      Biblioteca
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="#prodotti">Lista Libri</a>
+        </li>
+
+        <li class="nav-item ms-3">
+          <button class="btn btn-warning rounded-pill px-4">
+            Info
+          </button>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- ===================================================== -->
+<!-- HERO -->
+<!-- Qui cambi titolo, sottotitolo e pulsante principale -->
+<!-- L'immagine di sfondo si cambia nel file prodotti.css -->
+<!-- Esempio concessionario: "Trova l'auto dei tuoi sogni" -->
+<!-- ===================================================== -->
+
+<section class="hero">
+  <div class="hero-overlay">
+    <div class="container text-center text-white">
+
+      <h1 class="display-2 fw-bold">
+        📚 Biblioteca
+      </h1>
+
+      <p class="lead fs-3">
+        La tua libreria digitale.
+      </p>
+
+      <a href="#prodotti" class="btn btn-warning btn-lg rounded-pill px-5 mt-3">
+        Chiedi informazioni
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================================================== -->
+<!-- SEZIONE PRINCIPALE PRODOTTI -->
+<!-- Qui cambi titolo e descrizione della pagina -->
+<!-- Esempio concessionario: "Le nostre auto disponibili" -->
+<!-- ===================================================== -->
+
+<div class="container mt-5" id="prodotti">
+
+  <div class="text-center mb-4">
+    <h1 class="fw-bold">
+      📚 Biblioteca
+    </h1>
+
+    <p class="text-muted">
+      Scegli un genere e visualizza i libri disponibili
+    </p>
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- FILTRI CATEGORIA -->
+  <!-- I pulsanti vengono creati automaticamente dal backend -->
+  <!-- Per cambiare le categorie devi modificare i dati nel DB/backend -->
+  <!-- Esempio: Panini/Pizze → SUV/Berline/Elettriche -->
+  <!-- ===================================================== -->
+
+  <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+
+    <button class="btn btn-dark" (click)="mostraTutti()">
+      Tutti
+    </button>
+
+    <button class="btn btn-outline-primary" *ngFor="let genere of generi()"
+      (click)="filtraPerGenere(genere.titolo)">
+      {{ genere.titolo }}
+    </button>
+
+  </div>
+
+
+
+  <div class="row mb-5">
+
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm border-success">
+        <div class="card-body">
+          <h5>💰 Libro più economico</h5>
+          <h6>{{ libroMenoCaro()?.titolo }}</h6>
+          <h4 class="text-success">
+            {{ libroMenoCaro()?.prezzo }} €
+          </h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm border-primary">
+        <div class="card-body">
+          <h5>📊 Prezzo medio</h5>
+          <h3 class="text-primary">
+            {{ prezzoMedio().toFixed(2) }} €
+          </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm border-danger">
+        <div class="card-body">
+          <h5>💎 Libro più costoso</h5>
+          <h6>{{ libroPiuCaro()?.titolo }}</h6>
+          <h4 class="text-danger">
+            {{ libroPiuCaro()?.prezzo }} €
+          </h4>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- CARD PRODOTTI -->
+  <!-- Questa parte crea automaticamente una card per ogni prodotto -->
+  <!-- I dati arrivano dal backend: nome, categoria, prezzo, immagine -->
+  <!-- Per un concessionario: nome auto, marca/categoria, prezzo, foto -->
+  <!-- ===================================================== -->
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let libro of libri()">
+
+      <div class="card h-100 shadow border-0 rounded-4">
+
+        <!-- Immagine prodotto -->
+        <!-- Per cambiare foto devi cambiare il campo immagine nel database -->
+        <img [src]="libro.immagine" class="card-img-top" [alt]="libro.titolo">
+
+        <div class="card-body d-flex flex-column">
+
+          <!-- Categoria prodotto -->
+          <span class="badge bg-warning text-dark align-self-start mb-2">
+            {{ libro.genere }}
+          </span>
+
+          <!-- Nome prodotto -->
+          <h4 class="card-title fw-bold">
+            {{ libro.titolo }}
+          </h4>
+
+          <!-- Prezzo prodotto -->
+          <h3 class="text-success mt-auto">
+            {{ libro.prezzo }} €
+          </h3>
+
+          <!-- Pulsante azione -->
+          <!-- Esempio concessionario: "Richiedi info" o "Dettagli auto" -->
+          <button class="btn btn-dark w-100 mt-3">
+            🛒 Aggiungi al carrello
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- Qui cambi contatti, nome sito, social e copyright -->
+<!-- Questo footer è fuori dal container prodotti, quindi occupa tutta la larghezza -->
+<!-- ===================================================== -->
+
+<footer class="bg-dark text-white mt-5 py-5 w-100">
+  <div class="container-fluid px-5">
+
+    <div class="row">
+
+      <div class="col-md-4">
+        <h4>Biblioteca</h4>
+        <p>La tua libreria digitale.</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Contatti</h5>
+        <p>📞 +39 333 1234567</p>
+        <p>📧 info@biblioteca.it</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Seguici</h5>
+        <p>📸 Instagram</p>
+        <p>📘 Facebook</p>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary">
+
+    <div class="text-center">
+      © 2026 Biblioteca - Tutti i diritti riservati
+    </div>
+
+  </div>
+</footer>
